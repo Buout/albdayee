@@ -20,7 +20,7 @@ h1{margin:26px 0 0;color:var(--brown);font-size:2.2rem}
 .state.error{color:#a43230}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:17px}
 .card{border:1px solid #eadfce;background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 17px #34251a12}
-.card h2{font-size:1.5rem;color:#422c40;margin:0 0 10px;line-height:1.4}
+.book-cover{width:100%;height:260px;object-fit:contain;display:block;background:#faf6ed;border-radius:12px;margin-bottom:14px;border:1px solid #eee4d3}.cover-placeholder[hidden]{display:none!important}.cover-placeholder{height:200px;background:linear-gradient(145deg,#e7cf99,#6a3a52);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;margin-bottom:14px}.card h2{font-size:1.5rem;color:#422c40;margin:0 0 10px;line-height:1.4}
 .author{font-size:1.1rem;margin:0 0 14px;color:#516458}
 .book-link{display:inline-block;border-radius:24px;background:#23684d;color:#fff;padding:4px 18px;text-decoration:none}
 .book-link:focus-visible,.back:focus-visible{outline:3px solid #e9ba6c;outline-offset:3px}
@@ -36,7 +36,7 @@ h1{margin:26px 0 0;color:var(--brown);font-size:2.2rem}
 <p class="intro">كتب ومؤلفات تتناول البدائع، تُعرض مباشرة من ورقة Google Sheets.</p>
 <div id="status" class="state" role="status" aria-live="polite">جارٍ تحميل المؤلفات…</div>
 <section class="cards" id="cards" aria-label="قائمة المؤلفات"></section>
-<p class="hint">يتم جلب المؤلفات من الأعمدة: A اسم المؤلف، B اسم الكتاب، C رابط الكتاب. تُضاف الكتب الجديدة تلقائيًا عند ظهورها في الورقة المتاحة للنشر.</p>
+<p class="hint">يتم جلب المؤلفات من الأعمدة: A اسم المؤلف، B اسم الكتاب، C رابط الكتاب، D رابط مباشر لصورة الغلاف (يجب مشاركة الصورة للعرض العام). تُضاف الكتب الجديدة تلقائيًا عند ظهورها في الورقة المتاحة للنشر.</p>
 </main>
 <script>
 'use strict';
@@ -65,6 +65,36 @@ function parseCSV(str){
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function safeURL(s){try{const u=new URL(String(s||'').trim());return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function coverCandidates(raw){
+ const source=String(raw||'').trim();
+ const formula=source.match(/=IMAGE\(\s*["'](https?:\/\/[^"']+)/i);
+ const link=safeURL(formula?formula[1]:source);
+ if(!link)return [];
+ try{
+  const u=new URL(link);
+  if(/(^|\.)drive\.google\.com$/.test(u.hostname)){
+   const id=(u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||[])[1]||u.searchParams.get('id')||(u.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/)||[])[1];
+   if(!id)return [link];
+   return [
+    'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w900',
+    'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w900',
+    'https://drive.google.com/uc?export=view&id='+encodeURIComponent(id)
+   ];
+  }
+  return [link];
+ }catch{return []}
+}
+function tryNextCover(img){
+ let list=[];
+ try{list=JSON.parse(img.dataset.sources||'[]')}catch(e){}
+ const current=Number(img.dataset.index||0)+1;
+ if(current<list.length){img.dataset.index=String(current);img.src=list[current];}
+ else{
+  img.hidden=true;
+  const message=img.nextElementSibling;
+  if(message)message.hidden=false;
+ }
+}
 function approved(s){return ['true','1','yes','نعم','صح','✓','✔','☑','✅'].includes(String(s||'').trim().toLowerCase())}
 function mapBooks(rows){
  const heads=(rows[0]||[]).map(s=>String(s).trim());
@@ -73,10 +103,11 @@ function mapBooks(rows){
  const authorI=header?hIndex(['اسم المؤلف','المؤلف','الكاتب'],0):0;
  const bookI=header?hIndex(['اسم الكتاب','عنوان الكتاب','الكتاب'],1):1;
  const linkI=header?hIndex(['رابط الكتاب','الرابط','رابط'],2):2;
+ const coverI=header?hIndex(['رابط صورة','صورة الغلاف','الغلاف','صورة'],3):3;
  const approvalI=header?hIndex(['الموافقة','نشر'], -1):-1;
  return rows.slice(header?1:0)
   .filter(row=>approvalI<0||approved(row[approvalI]))
-  .map(row=>({author:String(row[authorI]||'').trim(),book:String(row[bookI]||'').trim(),link:safeURL(row[linkI])}))
+  .map(row=>({author:String(row[authorI]||'').trim(),book:String(row[bookI]||'').trim(),link:safeURL(row[linkI]),coverCandidates:coverCandidates(row[coverI])}))
   .filter(x=>x.book);
 }
 async function readURL(url){
@@ -135,7 +166,7 @@ async function load(){
  }
  state.textContent=`عدد المؤلفات: ${records.length}`;
  cards.innerHTML=records.length?records.map(item=>
-  `<article class="card"><h2>${escapeHTML(item.book)}</h2><p class="author"><strong>المؤلف:</strong> ${escapeHTML(item.author||'غير مذكور')}</p>${item.link?`<a class="book-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">قراءة الكتاب ↗</a>`:''}</article>`
+  `<article class="card">${item.coverCandidates.length?`<img class="book-cover" src="${escapeHTML(item.coverCandidates[0])}" alt="غلاف كتاب ${escapeHTML(item.book)}" loading="lazy" data-index="0" data-sources="${escapeHTML(JSON.stringify(item.coverCandidates))}" onerror="tryNextCover(this)"><div class="cover-placeholder" hidden>تعذر عرض الغلاف؛ تأكد من صلاحية صورة Google Drive</div>`:`<div class="cover-placeholder" aria-hidden="true">▤</div>`}<h2>${escapeHTML(item.book)}</h2><p class="author"><strong>المؤلف:</strong> ${escapeHTML(item.author||'غير مذكور')}</p>${item.link?`<a class="book-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">قراءة الكتاب ↗</a>`:''}</article>`
  ).join(''):'<div class="state">لا توجد مؤلفات في الورقة بعد.</div>';
 }
 load();

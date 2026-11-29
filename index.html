@@ -230,6 +230,14 @@ body{font-family:'Traditional Arabic','Amiri',Tahoma,serif;font-size:20px}
 .social-bubble.twitter{background:linear-gradient(145deg,#333339,#000 65%)}
 .social-bubble.snapchat{background:linear-gradient(145deg,#fff98c,#fffc00 52%,#e9c600)}
 @media(max-width:650px){.social-strip{gap:9px}.social-bubble{width:54px;height:54px;min-height:0;flex-basis:54px;border-radius:14px}.social-bubble svg{width:31px;height:31px}}
+
+.filters{flex-wrap:wrap;overflow:visible;max-width:none;justify-content:flex-start}
+.filters .filter{flex:0 0 auto;width:auto;min-width:104px;padding-inline:15px}
+.filters .filter:nth-child(4n+2){background:linear-gradient(155deg,#fff0ba,#dab56c 54%,#ad7439);color:#49331f}
+.filters .filter:nth-child(4n+3){background:linear-gradient(155deg,#ffe9bd,#ebaa68 53%,#b76f51);color:#593525}
+.filters .filter:nth-child(4n+4){background:linear-gradient(155deg,#f5bac0,#c76a77 54%,#843e58);color:#fff9e9}
+.filters .filter.active{background:linear-gradient(155deg,#82466c,#5c345b 55%,#35283e);color:#fff2d8}
+@media(max-width:650px){.filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.filters .filter{width:auto;min-width:83px;max-width:150px;flex:0 0 auto;height:46px;min-height:46px;padding-inline:10px;white-space:nowrap;font-size:1rem}}
 </style></head>
 <body>
 <header class="hero"><img class="hero-banner" src="header.png" alt="أوائل البدائع — أوائل، أحداث، أخبار" fetchpriority="high"></header>
@@ -241,33 +249,22 @@ body{font-family:'Traditional Arabic','Amiri',Tahoma,serif;font-size:20px}
    <a class="social-bubble snapchat" href="https://snapchat.com/t/Xos1svDh" target="_blank" rel="noopener noreferrer" title="سناب شات" aria-label="حساب سناب شات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z" fill="white" stroke="black" stroke-width=".7" stroke-linejoin="round"/></svg></a>
   </div>
   <div class="hub-links" aria-label="خرائط ومؤلفات ومشاركة">
-    <a class="hub-link" id="maps-hub-link" href="maps.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> خرائط البدائع</a>
-    <a class="hub-link" href="books.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span> مؤلفات</a>
+    <a class="hub-link" id="maps-hub-link" href="https://maps.app.goo.gl/H7LJmpqqv9QT6E7a7?g_st=ic" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> خرائط البدائع</a>
+    <a class="hub-link" href="./books.html" target="_blank" rel="noopener noreferrer" title="فتح مؤلفات البدائع في تبويب جديد"><span aria-hidden="true">▤</span> مؤلفات</a>
     <a class="hub-link" href="https://forms.gle/Yb9p46b7pfh4DeHR9" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✎</span> شاركنا</a>
   </div>
 </nav>
-<section class="toolbar" aria-label="بحث وتصفية"><div class="filters" id="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="أوائل">الأوائل</button><button class="filter" data-filter="حدث">الأحداث</button><button class="filter" data-filter="خبر">الأخبار</button></div><input id="search" class="search" placeholder="⌕ ابحث عن حدث أو سنة أو مصدر..." aria-label="بحث"></section><section class="question-ticker" aria-label="الأسئلة التي تنتظر إجاباتكم"><span class="ticker-title">أسئلة الأهالي</span><div class="ticker-viewport"><div class="ticker-track" id="ticker-track"><span class="ticker-loading">جارٍ تحميل الأسئلة…</span></div></div></section><div class="intro"><h2>الخط الزمني لتاريخ البدائع</h2><div id="status" class="status" aria-live="polite">جارٍ تحميل البيانات <span class="loading-dot">●</span></div></div><section id="timeline" class="timeline" aria-label="الأحداث عبر السنوات"></section><section id="undated-section" class="undated-section" hidden><h2>أحداث غير مؤرخة بسنة محددة</h2><p>هل تعرف سنة وقوع أحد هذه الأحداث؟ ساعد في توثيق تاريخ البدائع.</p><a class="undated-cta" href="https://forms.gle/dhR2bhcbQPg9Yvyt9" target="_blank" rel="noopener">📅 لدي معلومة عن سنة حدث — أرسلها</a><div id="undated-list"></div></section><section class="questions-section" id="questions"><div class="questions-header"><div><h2 class="questions-title">أسئلة تنتظر إجاباتكم</h2><p>ساهم في توثيق تاريخ البدائع بإجابة أحد الأسئلة التالية.</p></div><a href="https://docs.google.com/spreadsheets/d/18FZ9C_NXx6yvcg6bFBiM8oe7Lk6A7fZs09CWyCVGSiQ/edit?gid=18007375#gid=18007375" target="_blank" rel="noopener" class="answer">عرض ورقة الأسئلة ↗</a></div><div id="question-status" class="status" aria-live="polite"></div><div class="q-list" id="question-list"></div></section></main>
+<section class="toolbar" aria-label="بحث وتصفية"><div class="filters" id="filters"><button class="filter active" data-filter="all" aria-pressed="true">الكل</button></div><input id="search" class="search" placeholder="⌕ ابحث عن حدث أو سنة أو مصدر..." aria-label="بحث"></section><section class="question-ticker" aria-label="الأسئلة التي تنتظر إجاباتكم"><span class="ticker-title">أسئلة الأهالي</span><div class="ticker-viewport"><div class="ticker-track" id="ticker-track"><span class="ticker-loading">جارٍ تحميل الأسئلة…</span></div></div></section><div class="intro"><h2>الخط الزمني لتاريخ البدائع</h2><div id="status" class="status" aria-live="polite">جارٍ تحميل البيانات <span class="loading-dot">●</span></div></div><section id="timeline" class="timeline" aria-label="الأحداث عبر السنوات"></section><section id="undated-section" class="undated-section" hidden><h2>أحداث غير مؤرخة بسنة محددة</h2><p>هل تعرف سنة وقوع أحد هذه الأحداث؟ ساعد في توثيق تاريخ البدائع.</p><a class="undated-cta" href="https://forms.gle/dhR2bhcbQPg9Yvyt9" target="_blank" rel="noopener">📅 لدي معلومة عن سنة حدث — أرسلها</a><div id="undated-list"></div></section><section class="questions-section" id="questions"><div class="questions-header"><div><h2 class="questions-title">أسئلة تنتظر إجاباتكم</h2><p>ساهم في توثيق تاريخ البدائع بإجابة أحد الأسئلة التالية.</p></div><a href="https://docs.google.com/spreadsheets/d/18FZ9C_NXx6yvcg6bFBiM8oe7Lk6A7fZs09CWyCVGSiQ/edit?gid=18007375#gid=18007375" target="_blank" rel="noopener" class="answer">عرض ورقة الأسئلة ↗</a></div><div id="question-status" class="status" aria-live="polite"></div><div class="q-list" id="question-list"></div></section></main>
 <footer><div class="wrap">أوائل البدائع — سجل توثيقي يعتمد على المصادر والمعلومات الموافق على نشرها. <a href="https://forms.gle/dhR2bhcbQPg9Yvyt9" target="_blank" rel="noopener">شارك بمعلومة</a></div></footer>
 <script>
 'use strict';
 const SHEET_ID='18FZ9C_NXx6yvcg6bFBiM8oe7Lk6A7fZs09CWyCVGSiQ';
-const PUBLIC_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQiAW_nETVzndX2pwnfdYluShqDTxqLG8HcLw56WsTGhrCPGtW2Fcjxg7thCAWLHVEKDRANpjL82Rr1/pub?output=csv';
+const EVENTS_GID='654432645';
+const ORIGINAL_EVENTS_GID='0';
+const KNOWN_CATEGORIES=['رجالنا','نساؤنا','منشآت','إنجازات','أوائل'];
+const PUBLISHED_BASE='https://docs.google.com/spreadsheets/d/e/2PACX-1vQiAW_nETVzndX2pwnfdYluShqDTxqLG8HcLw56WsTGhrCPGtW2Fcjxg7thCAWLHVEKDRANpjL82Rr1/pub';
 const FORM='https://forms.gle/dhR2bhcbQPg9Yvyt9';
-const SITE_URL=(location.protocol==='https:'||location.protocol==='http:')?location.origin+location.pathname:'https://buout.github.io/albdayee/';
-const EVENTS_FALLBACK=[
- ['1295','أول مزرعة أُنشئت في البدائع: مزرعة العمورية.','خبر','خدمات أهلية','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1378','افتتاح معهد إعداد المعلمين، ومديره كان محمد بن الروبان.','أوائل','قطاعات حكومية ومنشآت','مقال م/عبدالعزيز السحيباني | صحيفة الجزيرة'],
- ['1344','أول سيارة قدمت إلى البدائع، سيارة الشيخ عبدالله بن هلال.','أوائل','أوائل','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1363','أول شخص أتى بسيارة من أهالي البدائع: سليمان الصالح الصقير، ثم عبدالله محمد الصقير، وإبراهيم الصالح السحيباني، وعبدالله وعبدالرحمن العلي الرياح.','حدث','أوائل','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1366','أول ماكينة زراعية: ماكينة «رستن وقف»، بمزرعة الناعية لعبدالله الصقير.','أوائل','أوائل','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1366','أول راديو في البدائع: جابه الشيخ عبدالله الدوسري ثم عبدالله علي الحميدي، وبعده السويري.','أوائل','قطاعات حكومية ومنشآت','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1367','أول ماكينة خياطة نسائية، ماكينة «رستن»، لزوجة عبدالله بن صالح القويعية.','أوائل','أوائل','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1368','أول محطة بنزين بالبدائع: محطة عبدالرحمن القريان بالوسطى.','أوائل','أوائل','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1369','بداية التعليم النظامي الحكومي للبنين: افتتاح المدرسة العزيزية بالبدائع ثم السعودية بالوسطى ثم مدرسة أم تلعة.','أوائل','قطاعات حكومية ومنشآت','مقال م/عبدالعزيز السحيباني | صحيفة الجزيرة'],
- ['1369','أول مؤسس ومدير للمدرسة العزيزية: الشيخ صالح السلامة.','أوائل','أوائل','مقال م/عبدالعزيز السحيباني | صحيفة الجزيرة'],
- ['1377','أول أمير رسمي من قبل الحكومة: عبدالعزيز السديس.','أوائل','خدمات أهلية','كتاب البدائع، عبدالله بن محمد العبيد'],
- ['1380','تأسيس أول مكتب بريد بالبدائع في الوسطى.','أوائل','قطاعات حكومية ومنشآت','مقال م/عبدالعزيز السحيباني | صحيفة الجزيرة']
-];
+const SITE_URL=location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://buout.github.io/albdayee/';
 const QUESTIONS_FALLBACK=['من هو أول طبيب من البدائع؟','من هو أول طبيب في البدائع؟','متى تم افتتاح مصنع الرواد؟'];
 let entries=[],questions=[],currentFilter='all',q='';
 function normalize(s){return String(s??'').replace(/[\u200e\u200f\u202a-\u202e]/g,'').trim()}
@@ -277,7 +274,34 @@ function kind(v){const s=normalize(v);if(s.includes('أوائل')||s.includes('�
 function year(v){const s=normalize(v).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));return s}
 function safeExternalUrl(v){try{const u=new URL(normalize(v));return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function mapEvents(rows){const header=rows[0]?.map(normalize)||[];const hasHeader=header.some(x=>['الموافقة','العام','الخبر','النوع'].includes(x));return rows.slice(hasHeader?1:0).filter(r=>check(r[0])&&normalize(r[3])).map((r,i)=>({year:year(r[1]),text:normalize(r[3]),type:kind(r[2]),domain:normalize(r[4]),source:normalize(r[5]),attachment:safeExternalUrl(r[7]),order:i})).filter(x=>x.year)}
+function normalizeCategoryValue(v){
+ return normalize(v).replace(/[\u064B-\u065F\u0670]/g,'').replace(/ـ/g,'').replace(/إ|أ|آ/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+}
+function parseCategories(raw){
+ // نلتقط كل خيار معتمد حتى لو احتوت الخلية على عدة خيارات أو فواصل أو واو الربط.
+ const text=normalizeCategoryValue(raw);
+ return KNOWN_CATEGORIES.filter(c=>{
+  const token=normalizeCategoryValue(c);
+  const escaped=token.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(^|[^\u0621-\u064A])(?:و)?'+escaped+'(?=$|[^\u0621-\u064A])').test(text) || text===token;
+ });
+}
+function mapEvents(rows,hasCategories=true){
+ const header=(rows[0]||[]).map(normalize);
+ const hasHeader=header.some(x=>['الموافقة','العام','الخبر','النوع','نص المعلومة'].includes(x));
+ return rows.slice(hasHeader?1:0).filter(r=>check(r[0])&&normalize(r[3])).map((r,i)=>({
+  year:year(r[1]),text:normalize(r[3]),type:kind(r[2]),
+  categories:hasCategories?parseCategories(r[4]):[],categoryRaw:normalize(r[4]),
+  domain:normalize(r[4]),source:normalize(r[5]),attachment:safeExternalUrl(r[7]),order:i
+ }));
+}
+function buildCategoryFilters(){
+ const categories=KNOWN_CATEGORIES;
+ const filters=document.getElementById('filters');
+ filters.innerHTML='<button class="filter active" data-filter="all" aria-pressed="true">الكل</button>'+categories.map((name,i)=>`<button class="filter" data-filter="${esc(name)}" aria-pressed="false" style="--category-index:${i}">${esc(name)}</button>`).join('');
+ currentFilter='all';
+}
+
 function safeSort(a,b){return (parseInt(a.year,10)||0)-(parseInt(b.year,10)||0)||a.order-b.order}
 function setStatus(msg,error=false){const el=document.getElementById('status');el.textContent=msg;el.classList.toggle('error',error)}
 const DOWNLOAD_ARROW='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="blueArrow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1fcff"/><stop offset=".32" stop-color="#82dcff"/><stop offset=".68" stop-color="#229ad9"/><stop offset="1" stop-color="#1363ac"/></linearGradient></defs><path d="M19 5h10v20h10L24 43 9 25h10Z" fill="url(#blueArrow)" stroke="#327fbb" stroke-width="1.3" stroke-linejoin="round"/><path d="M22 8h3v19" fill="none" stroke="#fff" stroke-width="2.3" opacity=".9" stroke-linecap="round"/></svg>';
@@ -397,7 +421,7 @@ function setTimelineEnd(){
  root.style.setProperty('--timeline-height',Math.max(0,Math.round(bounds.top-start+dotOffset))+'px');
 }
 function render(){
- const filtered=entries.filter(e=>(currentFilter==='all'||e.type===currentFilter)&&(!q||[e.text,e.year,e.source,e.domain,e.type].join(' ').includes(q))).sort(safeSort);
+ const filtered=entries.filter(e=>(currentFilter==='all'||(e.categories||[]).includes(currentFilter))&&(!q||[e.text,e.year,e.source,e.domain,e.type,...(e.categories||[])].join(' ').includes(q))).sort(safeSort);
  const chronological=new Map(),undated=new Map();
  for(const item of filtered){const groups=numericYear(item.year)?chronological:undated;if(!groups.has(item.year))groups.set(item.year,[]);groups.get(item.year).push(item)}
  const root=document.getElementById('timeline');
@@ -421,7 +445,64 @@ function renderQuestions(){
 }
 async function readCSV(url){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),14000);try{const r=await fetch(url,{cache:'no-store',signal:ctrl.signal,redirect:'follow'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(/^\s*<!doctype html|^\s*<html/i.test(raw))throw Error('HTML response');return parseCSV(raw)}finally{clearTimeout(timer)}}
 async function tryURLs(urls,mapper){let err;for(const url of urls){try{const v=mapper(await readCSV(url));if(v.length)return v}catch(e){err=e;console.warn('تعذر جلب البيانات:',e.message)}}throw err||Error('لا توجد بيانات')}
-async function loadEvents(){try{entries=await tryURLs([PUBLIC_CSV,`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`,`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=0`],mapEvents);setStatus(`تم تحميل ${entries.length} سجل منشور من Google Sheets`)}catch(e){entries=EVENTS_FALLBACK.map((r,i)=>({year:r[0],text:r[1],type:r[2],domain:r[3],source:r[4],order:i}));setStatus('تعذر الاتصال بالشيت؛ المعروض عينة توضيحية فقط وليست تحديثًا مباشرًا.',true)}render()}
+function readEventsJSONP(gid=EVENTS_GID){
+ return new Promise((resolve,reject)=>{
+  const cb='awaelEventData_'+Math.random().toString(36).slice(2);
+  const sc=document.createElement('script');let finished=false;
+  const cleanup=()=>{clearTimeout(timer);sc.remove();delete window[cb]};
+  const fail=e=>{if(finished)return;finished=true;cleanup();reject(e)};
+  window[cb]=result=>{if(finished)return;try{
+    if(result.status!=='ok'||!result.table)throw Error('تعذر الوصول للورقة');
+    const cols=(result.table.cols||[]).map(c=>c.label||'');
+    const rows=(result.table.rows||[]).map(r=>(r.c||[]).map(c=>c?String(c.f??c.v??''):''));
+    finished=true;cleanup();resolve([cols,...rows]);
+   }catch(e){fail(e)}};
+  const params=new URLSearchParams({gid,headers:'1',tqx:`out:json;responseHandler:${cb}`});
+  sc.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?${params}`;
+  sc.onerror=()=>fail(Error('فشل الوصول إلى Google Sheets'));
+  const timer=setTimeout(()=>fail(Error('انتهت المهلة')),12000);
+  document.head.appendChild(sc);
+ });
+}
+// المصدر الأساسي هو CSV المنشور نفسه الذي أظهر جميع السجلات في النسخة العاملة.
+// لا نجمع ورقتين: ذلك يسبب ازدواجاً أو اختفاء السجلات عند انقطاع أحد المصدرين.
+const PRIMARY_PUBLISHED_CSV=`${PUBLISHED_BASE}?gid=${EVENTS_GID}&single=true&output=csv`;
+const ORIGINAL_PUBLISHED_CSV=`${PUBLISHED_BASE}?output=csv`;
+async function loadEvents(){
+ // لا ملفات محلية ولا GitHub Actions: تُقرأ الورقة المنشورة مباشرة.
+ // نبدأ برابط النشر الأصلي الذي عمل من قبل، ثم الرابط المحدد للورقة، ثم وسيلة JSONP.
+ const sources=[
+  {name:'رابط CSV الأصلي',run:()=>readCSV(ORIGINAL_PUBLISHED_CSV).then(rows=>mapEvents(rows,true))},
+  {name:'رابط CSV لورقة أوائل',run:()=>readCSV(PRIMARY_PUBLISHED_CSV).then(rows=>mapEvents(rows,true))},
+  {name:'Google Sheets JSONP',run:()=>readEventsJSONP(EVENTS_GID).then(rows=>mapEvents(rows,true))},
+  {name:'Google Sheets CSV البديل',run:()=>readCSV(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${EVENTS_GID}`).then(rows=>mapEvents(rows,true))}
+ ];
+ let records=null,loadedFrom='';
+ for(const source of sources){
+  try{
+   const result=await source.run();
+   if(result.length){records=result;loadedFrom=source.name;break}
+  }catch(err){console.warn('مصدر الأحداث لم يستجب: '+source.name,err)}
+ }
+ if(!records){
+  try{
+   const cached=JSON.parse(localStorage.getItem('awael-simple-records-v1')||'[]');
+   if(Array.isArray(cached)&&cached.length){records=cached;loadedFrom='آخر نسخة محفوظة في هذا المتصفح'}
+  }catch(err){}
+ }
+ if(!records){
+  entries=[];buildCategoryFilters();render();
+  setStatus('تعذر تحميل Google Sheets الآن؛ تأكد من الرابط أو جرّب تحديث الصفحة بعد نشرها على GitHub.',true);
+  return;
+ }
+ // موافقة العمود A شرط النشر الوحيد (طبقها mapEvents عند الجلب)، أما E فلا يُخفي أي سجل من «الكل».
+ entries=records.filter(e=>e&&e.text).map(e=>({...e,categories:parseCategories(
+  e.categoryRaw??(Array.isArray(e.categories)?e.categories.join(' '):'')
+ )}));
+ try{if(loadedFrom!=='آخر نسخة محفوظة في هذا المتصفح')localStorage.setItem('awael-simple-records-v1',JSON.stringify(entries))}catch(err){}
+ buildCategoryFilters();render();
+ setStatus(`تم تحميل ${entries.length} سجل معتمد — ${loadedFrom}`);
+}
 async function loadQuestions(){const status=document.getElementById('question-status');try{questions=await tryURLs([`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=18007375`,`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=18007375`],rows=>{const header=rows[0]?.map(normalize)||[];const start=header.some(x=>x.includes('السؤال')||x.includes('الموافقة'))?1:0;return rows.slice(start).filter(r=>check(r[0])&&normalize(r[1])).map(r=>normalize(r[1]))});status.textContent=`${questions.length} سؤال منشور`}catch(e){questions=QUESTIONS_FALLBACK;status.textContent='تعذر الوصول المباشر لورقة الأسئلة؛ المعروض أمثلة من الصورة المرفقة.';status.classList.add('error')}renderQuestions()}
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;currentFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',String(el===b))});render()});document.getElementById('search').addEventListener('input',e=>{q=normalize(e.target.value);render()});document.querySelectorAll('.filter').forEach(el=>el.setAttribute('aria-pressed',String(el.classList.contains('active'))));loadEvents();loadQuestions();
 
