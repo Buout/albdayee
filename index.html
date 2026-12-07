@@ -324,7 +324,7 @@ function shareControls(kind,id){return `<div class="share-actions" aria-label="�
 <path d="M16.8 14.8c-.6 0-1.1.1-1.6.7-.8.9-1.8 2.2-1.8 4.3 0 2.6 1.7 5.8 4.3 8.5 2.8 2.9 6.6 4.9 9.7 5.6 3.8.9 6.2.2 7.6-1.8.4-.5 1-1.5 1-2.3 0-.4-.3-.6-.7-.8l-4.2-2c-.6-.3-1-.2-1.4.4l-1.8 2.1c-.3.4-.7.4-1.2.2-2.8-1.1-5.1-3.3-6.6-5.8-.3-.4-.3-.7.1-1.1l1.3-1.5c.3-.4.4-.8.2-1.2l-1.9-4.3c-.2-.5-.6-.8-1.1-.8Z" fill="#fff"/>
 <path d="M12 14.3c2.5-3.5 6-5.5 9.4-6.1" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".5"/>
 </svg></button></div>`}
-function renderEvent(e){const idx=entries.indexOf(e);return `<article class="event"><div class="event-head"><span class="orb ${e.type==='أوائل'?'first':e.type==='خبر'?'news':'event-type'}" aria-label="${esc(e.type)}">${esc(e.type)}</span></div><p class="event-text">${esc(e.text)}</p><div class="event-foot">${e.domain?`<span>◈ ${esc(e.domain)}</span>`:''}${e.source?`<span>☷ المصدر: ${esc(e.source)}</span>`:''}</div>${e.footnote?`<div class="event-foot event-footnote"><span><span class="note-star" aria-hidden="true">★</span> ${esc(e.footnote)}</span></div>`:''}${shareControls('event',idx).replace('</div>',bookAttachment(e)+inquiryIcon(e)+'</div>')}</article>`}
+function renderEvent(e){const idx=entries.indexOf(e);return `<article class="event"><div class="event-head"><span class="orb ${e.type==='أوائل'?'first':e.type==='خبر'?'news':'event-type'}" aria-label="${esc(e.type)}">${esc(e.type)}</span></div><p class="event-text">${esc(e.text)}</p>${e.footnote?`<div class="event-foot event-footnote"><span><span class="note-star" aria-hidden="true">★</span> ${esc(e.footnote)}</span></div>`:''}<div class="event-foot">${e.domain?`<span>◈ ${esc(e.domain)}</span>`:''}${e.source?`<span>☷ المصدر: ${esc(e.source)}</span>`:''}</div>${shareControls('event',idx).replace('</div>',bookAttachment(e)+inquiryIcon(e)+'</div>')}</article>`}
 
 // رسم بطاقة عمودية بخلفية وملف مستقل دون الاعتماد على مكتبات خارجية
 let cachedLogoPromise;
@@ -406,21 +406,31 @@ function fileName(e){return 'awael-albadaie-'+String(e.year||'history').replace(
 function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 function whatsappText(e){return `*${e.type} من تاريخ البدائع*\n${e.year||'غير محدد'}\n\n${e.text}${e.source?'\n\nالمصدر: '+e.source:''}\n\nالمزيد من الأخبار والأحداث التاريخية:\n${SITE_URL}`}
 async function shareEvent(action,e,btn){
- if(action==='whatsapp'){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(whatsappText(e)),'_blank','noopener,noreferrer');return}
  btn.disabled=true;btn.setAttribute('aria-busy','true');
  try{
-  const blobs=await makeStoryImages(e),files=blobs.map((blob,i)=>new File([blob],fileName(e).replace(/\.png$/,(blobs.length>1?'-'+(i+1):'')+'.png'),{type:'image/png'}));
+  const blobs=await makeStoryImages(e);
+  const files=blobs.map((blob,i)=>new File([blob],fileName(e).replace(/\.png$/,(blobs.length>1?'-'+(i+1):'')+'.png'),{type:'image/png'}));
   if(action==='download'){
    for(const file of files){saveBlob(file,file.name);if(files.length>1)await new Promise(r=>setTimeout(r,240))}
    return;
   }
-  if(navigator.canShare?.({files})&&navigator.share){
-   try{await navigator.share({files,title:'أوائل البدائع',text:whatsappText(e)});return}
-   catch(err){if(err.name==='AbortError')return;console.warn(err)}
+  const payload={files,title:'أوائل البدائع',text:whatsappText(e)};
+  if(navigator.share && (!navigator.canShare || navigator.canShare({files}))){
+   try{
+    await navigator.share(payload); // اختر واتساب من قائمة المشاركة لتُرسل الصورة مع المعلومة
+    return;
+   }catch(err){if(err.name==='AbortError')return;console.warn('تعذرت مشاركة ملف الصورة',err)}
   }
-  for(const file of files){saveBlob(file,file.name);if(files.length>1)await new Promise(r=>setTimeout(r,240))}
-  alert('تعذرت المشاركة المباشرة؛ تم تنزيل صورة الخبر لتتمكن من مشاركتها يدويًا.');
- }catch(err){console.error(err);alert('تعذر إنشاء الصور. جرّب فتح الموقع في متصفح Safari أو Chrome.')}finally{btn.disabled=false;btn.removeAttribute('aria-busy')}
+  // بديل صريح: تنزيل الصورة وفتح النص في واتساب؛ لا يمكن إرفاق الصورة تلقائيًا بهذا الرابط.
+  for(const file of files){saveBlob(file,file.name)}
+  if(action==='whatsapp'){
+   window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(whatsappText(e)),'_blank','noopener,noreferrer');
+   alert('تم تنزيل صورة الخبر، وفتح واتساب بالنص. أرفق الصورة التي نُزّلت بالمحادثة لإرسال الصورة والمعلومة معًا.');
+  }else{
+   alert('تعذرت المشاركة المباشرة؛ تم تنزيل صورة الخبر لتتمكن من مشاركتها يدويًا.');
+  }
+ }catch(err){console.error(err);alert('تعذر إنشاء صورة الخبر. جرّب فتح الموقع في Safari أو Chrome.')}
+ finally{btn.disabled=false;btn.removeAttribute('aria-busy')}
 }
 document.addEventListener('click',event=>{const btn=event.target.closest('[data-inquire]');if(!btn)return;let info='';try{info=JSON.parse(btn.dataset.inquire)}catch{}const formTab=window.open(INQUIRY_FORM,'_blank','noopener,noreferrer');if(navigator.clipboard&&info){navigator.clipboard.writeText(info).then(()=>{alert('تم نسخ المعلومة. الصقها في نموذج الاستفسار المفتوح.')}).catch(()=>prompt('انسخ المعلومة ثم الصقها في نموذج الاستفسار:',info))}else if(info){prompt('انسخ المعلومة ثم الصقها في نموذج الاستفسار:',info)}if(!formTab&&info)console.info('قد يحتاج فتح النموذج إلى السماح بالنوافذ المنبثقة')});
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-share-action]');if(!btn)return;const item=btn.hasAttribute('data-question-id')?{type:'سؤال',year:'',text:questions[Number(btn.dataset.questionId)],source:'',domain:'',order:Number(btn.dataset.questionId)}:entries[Number(btn.dataset.eventId)];if(item&&item.text)shareEvent(btn.dataset.shareAction,item,btn)});

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="منشورات أوائل البدائع: المؤلفات والمقالات والسير والمرئيات والصور والشركاء"><title>منشورات البدائع | أوائل البدائع</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="منشورات أوائل البدائع: المؤلفات والمقالات والسير والمرئيات والصور والمصادر"><title>منشورات البدائع | أوائل البدائع</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f5ef;--green:#204a39;--gold:#cba05c;--purple:#57314f}*{box-sizing:border-box}
@@ -27,19 +27,28 @@ h1{color:#48283d;font-size:clamp(2rem,4vw,3rem);line-height:1.3;margin:25px 0 2p
 .card a:focus-visible,.tab:focus-visible{outline:3px solid #14955b;outline-offset:3px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.video-card{grid-column:span 2}}
 @media(max-width:580px){main{padding:15px 12px 45px}.cards{grid-template-columns:1fr}.video-card,.video-portrait{grid-column:1/-1;width:100%}.video-portrait .video-frame{width:min(100%,310px);margin:auto}.tab{font-size:.98rem;padding:7px 13px}.cover{height:220px}header img{max-height:190px}}
+
+/* المصادر أسماء متتابعة بدل مربعات الصور */
+.cards.sources-list{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid #eadfce;border-radius:16px;padding:5px 18px;box-shadow:0 4px 14px #34251a0d}
+.source-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 5px;border-bottom:1px solid #eee7dc;min-width:0}
+.source-row:last-child{border-bottom:none}.source-line{min-width:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.source-line strong{font-size:1.18rem;color:#372b33}.source-by{font-size:.91rem;color:#77746d}
+.source-open{white-space:nowrap;font-size:.95rem;color:#20684d;text-decoration:none;border-bottom:1px solid currentColor}
+.source-open:hover{text-decoration:underline}
+@media(max-width:580px){.source-row{padding:10px 0;align-items:flex-start}.source-line{display:block}.source-by{display:block;font-size:.84rem}.source-open{font-size:.84rem}}
 </style></head><body>
 <header><img src="header.png" alt="أوائل البدائع" onerror="this.hidden=true"></header>
 <main><a class="back" href="./index.html" target="_blank" rel="noopener noreferrer">↩ العودة إلى الرئيسية</a>
-<h1>منشورات البدائع</h1><p class="lead">المؤلفات والمقالات والسير والمرئيات والصور وشركاؤنا، من السجل المنشور في Google Sheets.</p>
+<h1>منشورات البدائع</h1><p class="lead">المؤلفات والمقالات والسير والمرئيات والصور والمصادر، من السجل المنشور في Google Sheets.</p>
 <nav class="tabs" id="tabs" aria-label="أقسام المنشورات">
-<button type="button" class="tab active" data-tab="مؤلفات">مؤلفات</button><button type="button" class="tab" data-tab="مقالات">مقالات</button><button type="button" class="tab" data-tab="سير">سير</button><button type="button" class="tab" data-tab="مرئيات">مرئيات</button><button type="button" class="tab" data-tab="صور">صور</button><button type="button" class="tab" data-tab="شركاؤنا">شركاؤنا</button>
+<button type="button" class="tab active" data-tab="مؤلفات">مؤلفات</button><button type="button" class="tab" data-tab="مقالات">مقالات</button><button type="button" class="tab" data-tab="سير">سير</button><button type="button" class="tab" data-tab="مرئيات">مرئيات</button><button type="button" class="tab" data-tab="صور">صور</button><button type="button" class="tab" data-tab="المصادر">المصادر</button>
 </nav>
 <div id="status" class="state" role="status" aria-live="polite">جارٍ تحميل المنشورات…</div><section id="cards" class="cards" aria-label="المنشورات"></section>
 </main><script>
 'use strict';
 const DOC='18FZ9C_NXx6yvcg6bFBiM8oe7Lk6A7fZs09CWyCVGSiQ',GID='1282309084';
 const PUB='https://docs.google.com/spreadsheets/d/e/2PACX-1vQiAW_nETVzndX2pwnfdYluShqDTxqLG8HcLw56WsTGhrCPGtW2Fcjxg7thCAWLHVEKDRANpjL82Rr1/pub';
-const CATEGORIES=['مؤلفات','مقالات','سير','مرئيات','صور','شركاؤنا'];let items=[],active='مؤلفات';
+const CATEGORIES=['مؤلفات','مقالات','سير','مرئيات','صور','المصادر'];let items=[],active='مؤلفات';
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function norm(s){return String(s??'').replace(/[\u200e\u200f]/g,'').trim()}
 function safeURL(v){try{const u=new URL(norm(v));return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
@@ -49,11 +58,11 @@ function mediaSources(v){const link=safeURL(v);if(!link)return [];const id=drive
 function youtubeEmbed(url){try{const u=new URL(url);const host=u.hostname.replace(/^www\./,'');let id='';if(host==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(host==='youtube.com'||host==='m.youtube.com')id=u.searchParams.get('v')||(u.pathname.match(/\/(?:shorts|embed|live)\/([^/]+)/)||[])[1];return /^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}catch{return ''}}
 function getVideoInfo(item){const link=item.link||item.image;const youtube=youtubeEmbed(link);if(youtube)return {kind:'iframe',src:youtube};const id=driveId(link);if(id)return {kind:'iframe',src:`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`};if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(link))return {kind:'file',src:link};return {kind:'link',src:link}}
 function normalizedCategory(v){return norm(v).replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064b-\u065f]/g,'')}
-function categoryFor(v){const value=normalizedCategory(v);return CATEGORIES.filter(x=>{const t=normalizedCategory(x);return new RegExp('(^|[^\\u0621-\\u064a])(?:و)?'+t+'(?=$|[^\\u0621-\\u064a])').test(value)||value===t})}
+function categoryFor(v){const value=normalizedCategory(v).replace(/شركاؤنا|شركائنا|الشركاء/g,'المصادر');return CATEGORIES.filter(x=>{const t=normalizedCategory(x);return new RegExp('(^|[^\\u0621-\\u064a])(?:و)?'+t+'(?=$|[^\\u0621-\\u064a])').test(value)||value===t})}
 function mapData(rows){const first=(rows[0]||[]).map(x=>norm(x));const header=first.some(x=>x.includes('المؤلف')||x.includes('الكتاب')||x.includes('الفرز'));
  return rows.slice(header?1:0).map((r,i)=>{const author=norm(r[0]),title=norm(r[1]),link=safeURL(r[2]),image=safeURL(r[3]),rawCategory=norm(r[4]),detail=norm(r[5]),date=norm(r[6]);const cats=categoryFor(rawCategory);return {author,title,link,image,cats,rawCategory,detail,date,id:i,portrait:/طول|عمودي|portrait|vertical|shorts/i.test([title,detail,date,link,image].join(' '))}}).filter(x=>x.title);
 }
-function imageMarkup(item){const paths=mediaSources(item.image||((active==='صور'||active==='شركاؤنا')?item.link:''));if(!paths.length)return '<div class="cover-fallback" aria-hidden="true">▤</div>';
+function imageMarkup(item){const paths=mediaSources(item.image||((active==='صور'||active==='المصادر')?item.link:''));if(!paths.length)return '<div class="cover-fallback" aria-hidden="true">▤</div>';
  return `<img class="cover" loading="lazy" alt="${esc(item.title)}" src="${esc(paths[0])}" data-index="0" data-paths="${esc(JSON.stringify(paths))}" onerror="nextImage(this)">`}
 function nextImage(el){let paths=[];try{paths=JSON.parse(el.dataset.paths||'[]')}catch{}const n=Number(el.dataset.index||0)+1;if(n<paths.length){el.dataset.index=n;el.src=paths[n]}else{el.outerHTML='<div class="cover-fallback">▤</div>'}}
 function videoMarkup(item){const video=getVideoInfo(item);if(video.kind==='iframe')return `<iframe class="video-frame" src="${esc(video.src)}" title="${esc(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;
@@ -61,13 +70,14 @@ function videoMarkup(item){const video=getVideoInfo(item);if(video.kind==='ifram
  return item.image?imageMarkup(item):'<div class="cover-fallback">▶</div>';
 }
 function videoSize(video){if(video.videoHeight>video.videoWidth*1.05){const card=video.closest('.card');card.classList.add('video-portrait');card.style.gridColumn='1 / -1';card.style.width='min(100%,420px)';card.style.justifySelf='center'}}
-function cardHTML(item){const kind=active;const isVideo=kind==='مرئيات';const cls=['card',isVideo?'video-card':'',isVideo&&item.portrait?'video-portrait':'',kind==='صور'?'image-card':'',kind==='شركاؤنا'?'partner-card':''].filter(Boolean).join(' ');
+function cardHTML(item){const kind=active;const isVideo=kind==='مرئيات';const cls=['card',isVideo?'video-card':'',isVideo&&item.portrait?'video-portrait':'',kind==='صور'?'image-card':''].filter(Boolean).join(' ');
  const title=kind==='سير'?'سيرة المكرم : '+item.title:item.title;
  const image=isVideo?videoMarkup(item):imageMarkup(item);
- const info=item.author&&kind!=='شركاؤنا'?`<p class="author">${kind==='سير'?'إعداد /':'المؤلف:'} ${esc(item.author)}</p>`:'';
- return `<article class="${cls}">${image}<h2>${esc(title)}</h2>${info}${item.detail?`<p class="description">${esc(item.detail)}</p>`:''}${item.date?`<p class="author">${esc(item.date)}</p>`:''}${item.link?`<a class="link-btn" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${kind==='مرئيات'?'فتح الفيديو':kind==='مقالات'?'قراءة المقال':kind==='صور'?'عرض الصورة':kind==='شركاؤنا'?'زيارة الرابط':kind==='سير'?'قراءة السيرة':'قراءة الكتاب'} ↗</a>`:''}</article>`;
+ if(kind==='المصادر')return `<article class="source-row"><div class="source-line"><strong>${esc(item.title)}</strong>${item.author?`<span class="source-by">${esc(item.author)}</span>`:''}</div>${item.link?`<a class="source-open" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" aria-label="فتح ${esc(item.title)}">فتح المصدر ↗</a>`:''}</article>`;
+ const info=item.author&&kind!=='المصادر'?`<p class="author">${kind==='سير'?'إعداد /':'المؤلف:'} ${esc(item.author)}</p>`:'';
+ return `<article class="${cls}">${image}<h2>${esc(title)}</h2>${info}${item.detail?`<p class="description">${esc(item.detail)}</p>`:''}${item.date?`<p class="author">${esc(item.date)}</p>`:''}${item.link?`<a class="link-btn" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${kind==='مرئيات'?'فتح الفيديو':kind==='مقالات'?'قراءة المقال':kind==='صور'?'عرض الصورة':kind==='المصادر'?'زيارة الرابط':kind==='سير'?'قراءة السيرة':'قراءة الكتاب'} ↗</a>`:''}</article>`;
 }
-function render(){const data=items.filter(x=>x.cats.includes(active));const cards=document.getElementById('cards');cards.innerHTML=data.length?data.map(cardHTML).join(''):'<div class="empty">لا توجد عناصر بهذا التصنيف في الورقة حاليًا.</div>';document.getElementById('status').textContent=`${active} — ${data.length} عنصر`}
+function render(){const data=items.filter(x=>x.cats.includes(active));const cards=document.getElementById('cards');cards.classList.toggle('sources-list',active==='المصادر');cards.innerHTML=data.length?data.map(cardHTML).join(''):'<div class="empty">لا توجد عناصر بهذا التصنيف في الورقة حاليًا.</div>';document.getElementById('status').textContent=`${active} — ${data.length} عنصر`}
 async function readCSV(url){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const str=await r.text();if(/^\s*<!doctype html|^\s*<html/i.test(str))throw Error('استجابة HTML');return parseCSV(str)}finally{clearTimeout(timer)}}
 function readJSONP(){return new Promise((resolve,reject)=>{const key='awaelPub_'+Math.random().toString(36).slice(2),script=document.createElement('script');let done=false;const timer=setTimeout(()=>fail(Error('انتهت مهلة الاتصال')),15000);const clean=()=>{clearTimeout(timer);script.remove();delete window[key]};const fail=e=>{if(done)return;done=true;clean();reject(e)};window[key]=res=>{if(done)return;try{if(res.status!=='ok'||!res.table)throw Error(res.errors?.[0]?.message||'لم تصل بيانات المنشورات');const cols=res.table.cols.map(c=>c.label||'');const rows=res.table.rows.map(r=>(r.c||[]).map(c=>c?String(c.f??c.v??''):''));done=true;clean();resolve([cols,...rows])}catch(e){fail(e)}};script.onerror=()=>fail(Error('تعذر الاتصال'));script.src=`https://docs.google.com/spreadsheets/d/${DOC}/gviz/tq?gid=${GID}&headers=1&tqx=${encodeURIComponent('out:json;responseHandler:'+key)}`;document.head.append(script)})}
 async function load(){const urls=[`${PUB}?gid=${GID}&single=true&output=csv`,`https://docs.google.com/spreadsheets/d/${DOC}/gviz/tq?tqx=out:csv&gid=${GID}`,`https://docs.google.com/spreadsheets/d/${DOC}/export?format=csv&gid=${GID}`];let rows=null;try{rows=await readJSONP()}catch(e){console.warn(e)}if(!rows){for(const url of urls){try{rows=await readCSV(url);break}catch(e){console.warn(e)}}}if(!rows){const st=document.getElementById('status');st.classList.add('error');st.textContent='تعذّر قراءة منشورات Google Sheets. تأكد من نشر ورقة المؤلفات على الويب بصيغة CSV.';return}items=mapData(rows);render()}
