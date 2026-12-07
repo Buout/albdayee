@@ -1,175 +1,75 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مؤلفات وكتب عن البدائع ومؤلفوها">
-<title>مؤلفات البدائع | أوائل البدائع</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="منشورات أوائل البدائع: المؤلفات والمقالات والسير والمرئيات والصور والشركاء"><title>منشورات البدائع | أوائل البدائع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#293f33;--brown:#552944;--gold:#d3aa63;--bg:#f6f4ee}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:"Traditional Arabic","Amiri",serif;font-size:21px;line-height:1.7;margin:0}
+:root{--bg:#f7f5ef;--green:#204a39;--gold:#cba05c;--purple:#57314f}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#253c31;font-family:'Traditional Arabic','Amiri',serif;font-size:21px;line-height:1.7}
 header{background:#351c35}header img{display:block;width:100%;max-height:340px;object-fit:cover}
-main{max-width:1050px;margin:auto;padding:24px 18px 65px}
-.back{display:inline-flex;align-items:center;text-decoration:none;border-radius:30px;background:linear-gradient(#fae4af,#caa055);color:#51381c;font-weight:bold;padding:6px 23px;box-shadow:0 3px 0 #9c783e}
-h1{margin:26px 0 0;color:var(--brown);font-size:2.2rem}
-.intro{color:#777065;margin:0 0 20px}
-.state{background:#fff9e9;border:1px solid #e6d6aa;padding:10px 15px;border-radius:12px;margin:0 0 16px}
-.state.error{color:#a43230}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:17px}
-.card{border:1px solid #eadfce;background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 17px #34251a12}
-.book-cover{width:100%;height:260px;object-fit:contain;display:block;background:#faf6ed;border-radius:12px;margin-bottom:14px;border:1px solid #eee4d3}.cover-placeholder[hidden]{display:none!important}.cover-placeholder{height:200px;background:linear-gradient(145deg,#e7cf99,#6a3a52);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;margin-bottom:14px}.card h2{font-size:1.5rem;color:#422c40;margin:0 0 10px;line-height:1.4}
-.author{font-size:1.1rem;margin:0 0 14px;color:#516458}
-.book-link{display:inline-block;border-radius:24px;background:#23684d;color:#fff;padding:4px 18px;text-decoration:none}
-.book-link:focus-visible,.back:focus-visible{outline:3px solid #e9ba6c;outline-offset:3px}
-.hint{font-size:.95rem;color:#736b63;margin-top:25px}
-@media(max-width:650px){body{font-size:19px}main{padding:16px 15px 40px}.cards{grid-template-columns:1fr}header img{max-height:190px}}
-</style>
-</head>
-<body>
-<header><img src="header.png" alt="أوائل البدائع" onerror="this.style.display='none';this.parentElement.style.minHeight='45px'"></header>
-<main>
-<a class="back" href="./index.html">↩ العودة إلى الرئيسية</a>
-<h1>مؤلفات البدائع</h1>
-<p class="intro">كتب ومؤلفات تتناول البدائع، تُعرض مباشرة من ورقة Google Sheets.</p>
-<div id="status" class="state" role="status" aria-live="polite">جارٍ تحميل المؤلفات…</div>
-<section class="cards" id="cards" aria-label="قائمة المؤلفات"></section>
-<p class="hint">يتم جلب المؤلفات من الأعمدة: A اسم المؤلف، B اسم الكتاب، C رابط الكتاب، D رابط مباشر لصورة الغلاف (يجب مشاركة الصورة للعرض العام). تُضاف الكتب الجديدة تلقائيًا عند ظهورها في الورقة المتاحة للنشر.</p>
-</main>
-<script>
+main{max-width:1180px;margin:auto;padding:22px 17px 60px}
+.back,.link-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:28px;padding:7px 18px;text-decoration:none;font-weight:bold;background:linear-gradient(#ffe7b5,#d4a963);color:#4a341d;box-shadow:0 3px 0 #a58043}
+h1{color:#48283d;font-size:clamp(2rem,4vw,3rem);line-height:1.3;margin:25px 0 2px}.lead{color:#746e66;margin:0 0 12px}
+.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.tab{border:1px solid #bb914d;border-radius:99px;padding:8px 21px;color:#422b34;cursor:pointer;font-family:inherit;font-size:1.09rem;font-weight:bold;background:linear-gradient(155deg,#fff1c6,#d2a15d);box-shadow:inset 0 3px 3px #fff8,0 4px 0 #a7783b,0 5px 9px #0002;transition:transform .2s}
+.tab:nth-child(2){background:linear-gradient(#ffe9cf,#d89f70)}.tab:nth-child(3){background:linear-gradient(#fce5d7,#be6f76)}.tab:nth-child(4){background:linear-gradient(#e3d4e1,#7c4f70);color:#28182a}.tab:nth-child(5){background:linear-gradient(#fcf1c7,#cba45d)}.tab:nth-child(6){background:linear-gradient(#ddf0e0,#83ad83)}
+.tab.active{outline:3px solid #255741;outline-offset:3px;transform:translateY(2px);box-shadow:inset 0 3px 3px #fff8,0 2px 0 #a7783b}
+.state{padding:11px 17px;border-radius:13px;border:1px solid #e5d7b3;background:#fff9e8;margin:0 0 18px;color:#6f6041}.state.error{color:#ab3832}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
+.card{min-width:0;background:white;border:1px solid #e9dfd0;border-radius:19px;padding:16px;box-shadow:0 6px 17px #34251a12;overflow:hidden}
+.card h2{font-size:1.35rem;line-height:1.55;margin:7px 0;color:#3e2a3a;overflow-wrap:anywhere}
+.card .category{font-size:.84rem;background:#f6ebd2;color:#795632;border-radius:20px;padding:2px 12px}
+.cover{width:100%;height:248px;object-fit:contain;background:#faf7f0;border-radius:13px;display:block;margin:0 0 12px;border:1px solid #eee3d1}
+.cover-fallback{background:linear-gradient(150deg,#e0c48d,#72445e);height:185px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;margin-bottom:10px}
+.author{color:#66736a;font-size:1rem;margin:8px 0 14px}.description{color:#565c54;font-size:.96rem;white-space:pre-wrap}
+.link-btn{background:#22664c;color:white;box-shadow:none;padding:6px 16px;font-size:1rem}
+.video-card{grid-column:span 2}.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#29252c;display:block}
+.video-portrait{grid-column:1/-1;width:min(100%,420px);justify-self:center}.video-portrait .video-frame{aspect-ratio:9/16}
+.image-card .cover{height:auto;aspect-ratio:9/16;object-fit:contain}.partner-card .cover{height:170px}.empty{grid-column:1/-1;padding:26px;border-radius:15px;background:white;color:#66716a}
+.card a:focus-visible,.tab:focus-visible{outline:3px solid #14955b;outline-offset:3px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.video-card{grid-column:span 2}}
+@media(max-width:580px){main{padding:15px 12px 45px}.cards{grid-template-columns:1fr}.video-card,.video-portrait{grid-column:1/-1;width:100%}.video-portrait .video-frame{width:min(100%,310px);margin:auto}.tab{font-size:.98rem;padding:7px 13px}.cover{height:220px}header img{max-height:190px}}
+</style></head><body>
+<header><img src="header.png" alt="أوائل البدائع" onerror="this.hidden=true"></header>
+<main><a class="back" href="./index.html" target="_blank" rel="noopener noreferrer">↩ العودة إلى الرئيسية</a>
+<h1>منشورات البدائع</h1><p class="lead">المؤلفات والمقالات والسير والمرئيات والصور وشركاؤنا، من السجل المنشور في Google Sheets.</p>
+<nav class="tabs" id="tabs" aria-label="أقسام المنشورات">
+<button type="button" class="tab active" data-tab="مؤلفات">مؤلفات</button><button type="button" class="tab" data-tab="مقالات">مقالات</button><button type="button" class="tab" data-tab="سير">سير</button><button type="button" class="tab" data-tab="مرئيات">مرئيات</button><button type="button" class="tab" data-tab="صور">صور</button><button type="button" class="tab" data-tab="شركاؤنا">شركاؤنا</button>
+</nav>
+<div id="status" class="state" role="status" aria-live="polite">جارٍ تحميل المنشورات…</div><section id="cards" class="cards" aria-label="المنشورات"></section>
+</main><script>
 'use strict';
-const SHEET='18FZ9C_NXx6yvcg6bFBiM8oe7Lk6A7fZs09CWyCVGSiQ';
-const BOOK_GID='1282309084';
-const PUBLISHED_BASE='https://docs.google.com/spreadsheets/d/e/2PACX-1vQiAW_nETVzndX2pwnfdYluShqDTxqLG8HcLw56WsTGhrCPGtW2Fcjxg7thCAWLHVEKDRANpjL82Rr1/pub';
-const CSV_URLS=[
-  `${PUBLISHED_BASE}?gid=${BOOK_GID}&single=true&output=csv`,
-  `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&gid=${BOOK_GID}`,
-  `https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=${BOOK_GID}`
-];
-function parseCSV(str){
- str=str.replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;
- for(let i=0;i<str.length;i++){
-  const c=str[i];
-  if(c==='"'){
-   if(quoted&&str[i+1]==='"'){cell+='"';i++}else quoted=!quoted;
-  }else if(c===','&&!quoted){row.push(cell);cell=''}
-  else if((c==='\r'||c==='\n')&&!quoted){
-   if(c==='\r'&&str[i+1]==='\n')i++;
-   row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';
-  }else cell+=c;
- }
- row.push(cell);if(row.some(x=>x.trim()))rows.push(row);
- return rows;
+const DOC='18FZ9C_NXx6yvcg6bFBiM8oe7Lk6A7fZs09CWyCVGSiQ',GID='1282309084';
+const PUB='https://docs.google.com/spreadsheets/d/e/2PACX-1vQiAW_nETVzndX2pwnfdYluShqDTxqLG8HcLw56WsTGhrCPGtW2Fcjxg7thCAWLHVEKDRANpjL82Rr1/pub';
+const CATEGORIES=['مؤلفات','مقالات','سير','مرئيات','صور','شركاؤنا'];let items=[],active='مؤلفات';
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(s){return String(s??'').replace(/[\u200e\u200f]/g,'').trim()}
+function safeURL(v){try{const u=new URL(norm(v));return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function parseCSV(raw){const rows=[];let cells=[],cell='',quote=false;raw=raw.replace(/^\uFEFF/,'');for(let i=0;i<raw.length;i++){const c=raw[i];if(c==='"'){if(quote&&raw[i+1]==='"'){cell+='"';i++}else quote=!quote}else if(c===','&&!quote){cells.push(cell);cell=''}else if((c==='\r'||c==='\n')&&!quote){if(c==='\r'&&raw[i+1]==='\n')i++;cells.push(cell);if(cells.some(x=>x.trim()))rows.push(cells);cells=[];cell=''}else cell+=c}cells.push(cell);if(cells.some(x=>x.trim()))rows.push(cells);return rows}
+function driveId(url){try{const u=new URL(url);if(!/^(?:www\.)?drive\.google\.com$/.test(u.hostname))return '';return (u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||[])[1]||u.searchParams.get('id')||''}catch{return ''}}
+function mediaSources(v){const link=safeURL(v);if(!link)return [];const id=driveId(link);return id?[`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1200`,`https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w1000`,link]:[link]}
+function youtubeEmbed(url){try{const u=new URL(url);const host=u.hostname.replace(/^www\./,'');let id='';if(host==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(host==='youtube.com'||host==='m.youtube.com')id=u.searchParams.get('v')||(u.pathname.match(/\/(?:shorts|embed|live)\/([^/]+)/)||[])[1];return /^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}catch{return ''}}
+function getVideoInfo(item){const link=item.link||item.image;const youtube=youtubeEmbed(link);if(youtube)return {kind:'iframe',src:youtube};const id=driveId(link);if(id)return {kind:'iframe',src:`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`};if(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(link))return {kind:'file',src:link};return {kind:'link',src:link}}
+function normalizedCategory(v){return norm(v).replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064b-\u065f]/g,'')}
+function categoryFor(v){const value=normalizedCategory(v);return CATEGORIES.filter(x=>{const t=normalizedCategory(x);return new RegExp('(^|[^\\u0621-\\u064a])(?:و)?'+t+'(?=$|[^\\u0621-\\u064a])').test(value)||value===t})}
+function mapData(rows){const first=(rows[0]||[]).map(x=>norm(x));const header=first.some(x=>x.includes('المؤلف')||x.includes('الكتاب')||x.includes('الفرز'));
+ return rows.slice(header?1:0).map((r,i)=>{const author=norm(r[0]),title=norm(r[1]),link=safeURL(r[2]),image=safeURL(r[3]),rawCategory=norm(r[4]),detail=norm(r[5]),date=norm(r[6]);const cats=categoryFor(rawCategory);return {author,title,link,image,cats,rawCategory,detail,date,id:i,portrait:/طول|عمودي|portrait|vertical|shorts/i.test([title,detail,date,link,image].join(' '))}}).filter(x=>x.title);
 }
-function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function safeURL(s){try{const u=new URL(String(s||'').trim());return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function coverCandidates(raw){
- const source=String(raw||'').trim();
- const formula=source.match(/=IMAGE\(\s*["'](https?:\/\/[^"']+)/i);
- const link=safeURL(formula?formula[1]:source);
- if(!link)return [];
- try{
-  const u=new URL(link);
-  if(/(^|\.)drive\.google\.com$/.test(u.hostname)){
-   const id=(u.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||[])[1]||u.searchParams.get('id')||(u.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/)||[])[1];
-   if(!id)return [link];
-   return [
-    'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w900',
-    'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w900',
-    'https://drive.google.com/uc?export=view&id='+encodeURIComponent(id)
-   ];
-  }
-  return [link];
- }catch{return []}
+function imageMarkup(item){const paths=mediaSources(item.image||((active==='صور'||active==='شركاؤنا')?item.link:''));if(!paths.length)return '<div class="cover-fallback" aria-hidden="true">▤</div>';
+ return `<img class="cover" loading="lazy" alt="${esc(item.title)}" src="${esc(paths[0])}" data-index="0" data-paths="${esc(JSON.stringify(paths))}" onerror="nextImage(this)">`}
+function nextImage(el){let paths=[];try{paths=JSON.parse(el.dataset.paths||'[]')}catch{}const n=Number(el.dataset.index||0)+1;if(n<paths.length){el.dataset.index=n;el.src=paths[n]}else{el.outerHTML='<div class="cover-fallback">▤</div>'}}
+function videoMarkup(item){const video=getVideoInfo(item);if(video.kind==='iframe')return `<iframe class="video-frame" src="${esc(video.src)}" title="${esc(item.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`;
+ if(video.kind==='file')return `<video class="video-frame" controls preload="metadata" src="${esc(video.src)}" onloadedmetadata="videoSize(this)"></video>`;
+ return item.image?imageMarkup(item):'<div class="cover-fallback">▶</div>';
 }
-function tryNextCover(img){
- let list=[];
- try{list=JSON.parse(img.dataset.sources||'[]')}catch(e){}
- const current=Number(img.dataset.index||0)+1;
- if(current<list.length){img.dataset.index=String(current);img.src=list[current];}
- else{
-  img.hidden=true;
-  const message=img.nextElementSibling;
-  if(message)message.hidden=false;
- }
+function videoSize(video){if(video.videoHeight>video.videoWidth*1.05){const card=video.closest('.card');card.classList.add('video-portrait');card.style.gridColumn='1 / -1';card.style.width='min(100%,420px)';card.style.justifySelf='center'}}
+function cardHTML(item){const kind=active;const isVideo=kind==='مرئيات';const cls=['card',isVideo?'video-card':'',isVideo&&item.portrait?'video-portrait':'',kind==='صور'?'image-card':'',kind==='شركاؤنا'?'partner-card':''].filter(Boolean).join(' ');
+ const title=kind==='سير'?'سيرة المكرم : '+item.title:item.title;
+ const image=isVideo?videoMarkup(item):imageMarkup(item);
+ const info=item.author&&kind!=='شركاؤنا'?`<p class="author">${kind==='سير'?'إعداد /':'المؤلف:'} ${esc(item.author)}</p>`:'';
+ return `<article class="${cls}">${image}<h2>${esc(title)}</h2>${info}${item.detail?`<p class="description">${esc(item.detail)}</p>`:''}${item.date?`<p class="author">${esc(item.date)}</p>`:''}${item.link?`<a class="link-btn" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${kind==='مرئيات'?'فتح الفيديو':kind==='مقالات'?'قراءة المقال':kind==='صور'?'عرض الصورة':kind==='شركاؤنا'?'زيارة الرابط':kind==='سير'?'قراءة السيرة':'قراءة الكتاب'} ↗</a>`:''}</article>`;
 }
-function approved(s){return ['true','1','yes','نعم','صح','✓','✔','☑','✅'].includes(String(s||'').trim().toLowerCase())}
-function mapBooks(rows){
- const heads=(rows[0]||[]).map(s=>String(s).trim());
- const header=heads.some(s=>s.includes('المؤلف')||s.includes('الكتاب'));
- const hIndex=(words,fallback)=>{let n=heads.findIndex(v=>words.some(w=>v.includes(w)));return n>=0?n:fallback}
- const authorI=header?hIndex(['اسم المؤلف','المؤلف','الكاتب'],0):0;
- const bookI=header?hIndex(['اسم الكتاب','عنوان الكتاب','الكتاب'],1):1;
- const linkI=header?hIndex(['رابط الكتاب','الرابط','رابط'],2):2;
- const coverI=header?hIndex(['رابط صورة','صورة الغلاف','الغلاف','صورة'],3):3;
- const approvalI=header?hIndex(['الموافقة','نشر'], -1):-1;
- return rows.slice(header?1:0)
-  .filter(row=>approvalI<0||approved(row[approvalI]))
-  .map(row=>({author:String(row[authorI]||'').trim(),book:String(row[bookI]||'').trim(),link:safeURL(row[linkI]),coverCandidates:coverCandidates(row[coverI])}))
-  .filter(x=>x.book);
-}
-async function readURL(url){
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),12000);
- try{
-  const r=await fetch(url,{signal:controller.signal,cache:'no-store'});
-  if(!r.ok)throw Error(`HTTP ${r.status}`);
-  const raw=await r.text();
-  if(/^\s*<!doctype html|^\s*<html/i.test(raw))throw Error('الورقة ليست متاحة بصيغة CSV');
-  return parseCSV(raw);
- }finally{clearTimeout(timer)}
-}
-// Google Visualization JSONP doesn't require browser cross-origin fetch permission.
-function readVisualization(){
- return new Promise((resolve,reject)=>{
-  const name='awaelBooksResponse_'+Math.random().toString(36).slice(2);
-  const script=document.createElement('script');
-  let finished=false;
-  const clean=()=>{clearTimeout(timer);script.remove();try{delete window[name]}catch{window[name]=undefined}};
-  const fail=e=>{if(finished)return;finished=true;clean();reject(e)};
-  window[name]=response=>{
-   if(finished)return;
-   try{
-    if(response.status!=='ok'||!response.table){throw Error(response.errors?.[0]?.detailed_message||response.errors?.[0]?.message||'Google Sheets لم يُرجع جدولًا');}
-    const table=response.table;
-    const header=(table.cols||[]).map(c=>c.label||'');
-    const rows=(table.rows||[]).map(r=>(r.c||[]).map(c=>c?(c.f??c.v??'').toString():''));
-    finished=true;clean();resolve([header,...rows]);
-   }catch(e){fail(e)}
-  };
-  const params=new URLSearchParams({gid:BOOK_GID,tqx:`out:json;responseHandler:${name}`,headers:'1'});
-  script.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?${params}`;
-  script.async=true;
-  script.onerror=()=>fail(Error('تعذّر تحميل بيانات Google Visualization'));
-  const timer=setTimeout(()=>fail(Error('انتهت مهلة اتصال Google Sheets')),12000);
-  document.head.appendChild(script);
- });
-}
-async function load(){
- const state=document.getElementById('status'),cards=document.getElementById('cards');
- let records=null;const errors=[];
- // Prefer JSONP because a CSV URL may be blocked by CORS on GitHub Pages.
- try{records=mapBooks(await readVisualization())}catch(e){errors.push(e.message||String(e))}
- if(records===null){
-  for(const url of CSV_URLS){
-   try{records=mapBooks(await readURL(url));break}
-   catch(e){errors.push(e.message||String(e))}
-  }
- }
- if(records===null){
-  state.classList.add('error');
-  state.innerHTML='تعذّر تحميل مؤلفات البدائع من Google Sheets. تأكد أن <strong>الملف نفسه</strong> متاح لأي شخص لديه الرابط بصلاحية مشاهد، أو اختر «ملف ← مشاركة ← نشر على الويب» وحدد ورقة المؤلفات، ثم أعد المحاولة. <a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/'+SHEET+'/edit?gid='+BOOK_GID+'#gid='+BOOK_GID+'">فتح الورقة</a>.';
-  console.warn('Books loading failed',errors);
-  return;
- }
- state.textContent=`عدد المؤلفات: ${records.length}`;
- cards.innerHTML=records.length?records.map(item=>
-  `<article class="card">${item.coverCandidates.length?`<img class="book-cover" src="${escapeHTML(item.coverCandidates[0])}" alt="غلاف كتاب ${escapeHTML(item.book)}" loading="lazy" data-index="0" data-sources="${escapeHTML(JSON.stringify(item.coverCandidates))}" onerror="tryNextCover(this)"><div class="cover-placeholder" hidden>تعذر عرض الغلاف؛ تأكد من صلاحية صورة Google Drive</div>`:`<div class="cover-placeholder" aria-hidden="true">▤</div>`}<h2>${escapeHTML(item.book)}</h2><p class="author"><strong>المؤلف:</strong> ${escapeHTML(item.author||'غير مذكور')}</p>${item.link?`<a class="book-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">قراءة الكتاب ↗</a>`:''}</article>`
- ).join(''):'<div class="state">لا توجد مؤلفات في الورقة بعد.</div>';
-}
-load();
-</script>
-</body>
-</html>
+function render(){const data=items.filter(x=>x.cats.includes(active));const cards=document.getElementById('cards');cards.innerHTML=data.length?data.map(cardHTML).join(''):'<div class="empty">لا توجد عناصر بهذا التصنيف في الورقة حاليًا.</div>';document.getElementById('status').textContent=`${active} — ${data.length} عنصر`}
+async function readCSV(url){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);try{const r=await fetch(url,{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const str=await r.text();if(/^\s*<!doctype html|^\s*<html/i.test(str))throw Error('استجابة HTML');return parseCSV(str)}finally{clearTimeout(timer)}}
+function readJSONP(){return new Promise((resolve,reject)=>{const key='awaelPub_'+Math.random().toString(36).slice(2),script=document.createElement('script');let done=false;const timer=setTimeout(()=>fail(Error('انتهت مهلة الاتصال')),15000);const clean=()=>{clearTimeout(timer);script.remove();delete window[key]};const fail=e=>{if(done)return;done=true;clean();reject(e)};window[key]=res=>{if(done)return;try{if(res.status!=='ok'||!res.table)throw Error(res.errors?.[0]?.message||'لم تصل بيانات المنشورات');const cols=res.table.cols.map(c=>c.label||'');const rows=res.table.rows.map(r=>(r.c||[]).map(c=>c?String(c.f??c.v??''):''));done=true;clean();resolve([cols,...rows])}catch(e){fail(e)}};script.onerror=()=>fail(Error('تعذر الاتصال'));script.src=`https://docs.google.com/spreadsheets/d/${DOC}/gviz/tq?gid=${GID}&headers=1&tqx=${encodeURIComponent('out:json;responseHandler:'+key)}`;document.head.append(script)})}
+async function load(){const urls=[`${PUB}?gid=${GID}&single=true&output=csv`,`https://docs.google.com/spreadsheets/d/${DOC}/gviz/tq?tqx=out:csv&gid=${GID}`,`https://docs.google.com/spreadsheets/d/${DOC}/export?format=csv&gid=${GID}`];let rows=null;try{rows=await readJSONP()}catch(e){console.warn(e)}if(!rows){for(const url of urls){try{rows=await readCSV(url);break}catch(e){console.warn(e)}}}if(!rows){const st=document.getElementById('status');st.classList.add('error');st.textContent='تعذّر قراءة منشورات Google Sheets. تأكد من نشر ورقة المؤلفات على الويب بصيغة CSV.';return}items=mapData(rows);render()}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;active=b.dataset.tab;document.querySelectorAll('.tab').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',String(el===b))});render()});document.querySelectorAll('.tab').forEach(el=>el.setAttribute('aria-pressed',String(el.classList.contains('active'))));load();
+</script></body></html>
